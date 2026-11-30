@@ -22,7 +22,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&family=Oswald:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&family=Oswald:wght@400;500;600&display=swap"></noscript>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Book","name":"A Jornada do CEO: quando o céu tem limites","author":{"@type":"Person","name":"Arthur Lavieri","url":"https://www.linkedin.com/in/arthur-lavieri","sameAs":["https://www.linkedin.com/in/arthur-lavieri","https://arthurlavieri.substack.com","https://www.ascenda360.com","https://www.novaboard.com.br"],"worksFor":{"@type":"Organization","name":"NOVABOARD","url":"https://www.novaboard.com.br"}},"image":"https://www.ajornadadoceo.com.br/img/capa.webp","isbn":"9786585083935","inLanguage":"pt-BR","bookEdition":"1ª edição","datePublished":"2026","publisher":{"@type":"Organization","name":"Editora Cinco Gatas (selo Garra Editorial)"},"url":"https://www.ajornadadoceo.com.br/","offers":[{"@type":"Offer","url":"https://www.amazon.com.br/dp/6585083938","seller":{"@type":"Organization","name":"Amazon"}},{"@type":"Offer","url":"https://www.cincogatas.com.br/product-page/a-jornada-do-ceo-quando-o-c%C3%A9u-tem-limites","seller":{"@type":"Organization","name":"Editora Cinco Gatas"}}]}
 </script>
@@ -197,14 +198,16 @@ header.solid{background:rgba(0,22,46,.86);backdrop-filter:blur(12px);border-colo
 .story{background:var(--navy-2);overflow:hidden}
 .story .head{max-width:760px;margin-bottom:50px}
 .panels{display:grid;grid-template-columns:repeat(4,minmax(260px,1fr));gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
-.panel{scroll-snap-align:start;border:1px solid var(--line);background:var(--navy);opacity:.25;transform:translateY(30px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.panel.in{opacity:1;transform:none}
+.panel{scroll-snap-align:start;border:1px solid var(--line);background:var(--navy);transform:translateY(30px);transition:transform .8s var(--ease)}
+.panel.in{transform:none}
+.panel .scene{opacity:.25;transition:opacity .8s var(--ease)}
+.panel.in .scene{opacity:1}
 .panel:nth-child(2){transition-delay:.15s}.panel:nth-child(3){transition-delay:.3s}.panel:nth-child(4){transition-delay:.45s}
 .panel .scene{aspect-ratio:1/1;border-bottom:1px solid var(--line)}
 .panel .scene svg{width:100%;height:100%}
 .panel .cap{padding:20px 22px 24px}
 .panel .n{font-family:var(--display);color:var(--gold);font-size:13px;letter-spacing:.2em}
-.panel h4{font-family:var(--display);text-transform:uppercase;font-weight:500;font-size:20px;margin:6px 0 8px}
+.panel h3{font-family:var(--display);text-transform:uppercase;font-weight:500;font-size:20px;margin:6px 0 8px;line-height:1.6;letter-spacing:normal}
 .panel p{font-size:15px;color:#D6DCE4}
 .story .moral{margin-top:44px;display:flex;justify-content:space-between;gap:30px;align-items:center;flex-wrap:wrap}
 .story .moral p{font-family:var(--serif);font-size:24px;font-style:italic;max-width:680px}
@@ -233,8 +236,8 @@ header.solid{background:rgba(0,22,46,.86);backdrop-filter:blur(12px);border-colo
 .talk .top{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:60px}
 .takeaways{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .takeaways div{padding:28px 26px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-.takeaways h4{font-family:var(--display);text-transform:uppercase;font-weight:500;font-size:19px;margin-bottom:8px;display:flex;gap:10px;align-items:center}
-.takeaways h4::before{content:"";width:8px;height:8px;background:var(--gold)}
+.takeaways h3{font-family:var(--display);text-transform:uppercase;font-weight:500;font-size:19px;margin-bottom:8px;display:flex;gap:10px;align-items:center;line-height:1.6;letter-spacing:normal}
+.takeaways h3::before{content:"";width:8px;height:8px;background:var(--gold)}
 .takeaways p{font-size:15px;color:#D6DCE4}
 .formats{display:grid;grid-template-columns:1fr 1fr auto;gap:30px;align-items:center;margin-top:40px}
 .formats div{border-left:3px solid var(--gold);padding-left:18px}
@@ -284,7 +287,7 @@ footer a:hover{color:var(--gold)}
   section{padding:90px 0}
 }
 @media (max-width:620px){.cards,.takeaways{grid-template-columns:1fr}.facts b{font-size:34px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}.rv,.panel{opacity:1;transform:none}.queen{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}.rv,.panel,.panel .scene{opacity:1;transform:none}.queen{opacity:1}}
 </style>
 </head>
 <body>
@@ -317,7 +320,7 @@ footer a:hover{color:var(--gold)}
         <a class="btn ghost" href="#capitulos">Ler trechos do livro</a>
       </div>
     </div>
-    <div class="book3d" id="book"><img src="img/livro-3d.webp" alt="Livro A Jornada do CEO, de Arthur Lavieri" width="612" height="970"></div>
+    <div class="book3d" id="book"><img src="img/livro-3d.webp" alt="Livro A Jornada do CEO, de Arthur Lavieri" width="612" height="970" fetchpriority="high"></div>
   </div>
   <div class="scroll-hint">Role<i></i></div>
 </section>
@@ -419,12 +422,12 @@ footer a:hover{color:var(--gold)}
       <p class="lead rv">Sua empresa investe em formação de líderes. Eles assistem e, na segunda-feira, nada mudou. Esta palestra muda isso: casos reais de quem ocupou a cadeira de CEO por 17 anos, com ferramentas aplicáveis na semana seguinte.</p>
     </div>
     <div class="takeaways rv">
-      <div><h4>Clareza de papel</h4><p>Onde termina o gestor e começa o líder, e o custo dessa confusão.</p></div>
-      <div><h4>Gestão de gente real</h4><p>Pessoas complexas, expectativas não ditas, armadilha da equipe-família.</p></div>
-      <div><h4>Decisão sob pressão</h4><p>Decidir com velocidade sem atropelar pessoas nem processos.</p></div>
-      <div><h4>Cultura que funciona</h4><p>Como a liderança cria ou destrói cultura a cada decisão.</p></div>
-      <div><h4>Posicionamento e legado</h4><p>Construir autoridade, visibilidade e carreira consistente.</p></div>
-      <div><h4>Ego calibrado</h4><p>Quando o próprio ego é o maior obstáculo aos resultados.</p></div>
+      <div><h3>Clareza de papel</h3><p>Onde termina o gestor e começa o líder, e o custo dessa confusão.</p></div>
+      <div><h3>Gestão de gente real</h3><p>Pessoas complexas, expectativas não ditas, armadilha da equipe-família.</p></div>
+      <div><h3>Decisão sob pressão</h3><p>Decidir com velocidade sem atropelar pessoas nem processos.</p></div>
+      <div><h3>Cultura que funciona</h3><p>Como a liderança cria ou destrói cultura a cada decisão.</p></div>
+      <div><h3>Posicionamento e legado</h3><p>Construir autoridade, visibilidade e carreira consistente.</p></div>
+      <div><h3>Ego calibrado</h3><p>Quando o próprio ego é o maior obstáculo aos resultados.</p></div>
     </div>
     <div class="formats rv">
       <div><b>Keynote · 45 a 60 min</b><span>Abertura ou encerramento de convenções e kickoffs.</span></div>
@@ -611,7 +614,7 @@ const P=[
  {t:'A virada',c:'Luís engole o orgulho, aplica a regra dos 100 dias e se desenvolve como líder humano e eficiente. Anos depois, era o diretor da área.',
   s:()=>`${stars(200,200,30)}${[40,60,80,120,140,160].map(x=>`<circle class="dotb" cx="${x}" cy="150" r="5"/><line class="b" x1="${x}" y1="145" x2="100" y2="86"/>`).join('')}<circle class="dotg glow" cx="100" cy="80" r="8"/><circle class="s draw glow" style="--len:120" cx="100" cy="80" r="18"/>`}
 ];
-document.getElementById('panels').innerHTML=P.map((p,i)=>`<div class="panel"><div class="scene"><svg viewBox="0 0 200 200" aria-hidden="true">${p.s()}</svg></div><div class="cap"><div class="n">0${i+1}</div><h4>${p.t}</h4><p>${p.c}</p></div></div>`).join('');
+document.getElementById('panels').innerHTML=P.map((p,i)=>`<div class="panel"><div class="scene"><svg viewBox="0 0 200 200" aria-hidden="true">${p.s()}</svg></div><div class="cap"><div class="n">0${i+1}</div><h3>${p.t}</h3><p>${p.c}</p></div></div>`).join('');
 
 /* ========= Revelação, progresso e parallax ========= */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.scene').forEach(s=>s.classList.add('in'));io.unobserve(e.target)}}),{threshold:.18});
